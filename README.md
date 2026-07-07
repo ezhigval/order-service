@@ -1,5 +1,10 @@
 # order-service
 
+![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)
+[![CI](https://github.com/ezhigval/order-service/actions/workflows/ci.yml/badge.svg)](https://github.com/ezhigval/order-service/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Tier](https://img.shields.io/badge/tier-middle-5319e7)
+
 E-commerce order core with **transactional outbox**, Kafka events, and a mock payment→ship saga.
 
 Built to show how you'd wire inventory, idempotency, and async workflows in a real backend — not a toy CRUD app.
