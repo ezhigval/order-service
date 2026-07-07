@@ -68,7 +68,6 @@ func (r *ProductRepository) List(ctx context.Context) ([]model.Product, error) {
 	return products, rows.Err()
 }
 
-// ReserveStock decrements stock with optimistic locking inside an existing transaction.
 func (r *ProductRepository) ReserveStock(ctx context.Context, tx pgx.Tx, productID int64, qty int, version int) error {
 	tag, err := tx.Exec(ctx, `
 		UPDATE products

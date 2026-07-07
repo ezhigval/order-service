@@ -5,9 +5,11 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Tier](https://img.shields.io/badge/tier-middle-5319e7)
 
+**English** · [Русский](README.ru.md)
+
 E-commerce order core with **transactional outbox**, Kafka events, and a mock payment→ship saga.
 
-Built to show how you'd wire inventory, idempotency, and async workflows in a real backend — not a toy CRUD app.
+Inventory, idempotency keys, and async workflows — closer to a real service than plain CRUD.
 
 ## Quick start
 

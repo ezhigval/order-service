@@ -48,7 +48,7 @@ func (r *OrderRepository) GetByID(ctx context.Context, id int64) (*model.Order, 
 func (r *OrderRepository) GetByIdempotencyKey(ctx context.Context, key string) (*model.Order, error) {
 	var o model.Order
 	err := r.pool.QueryRow(ctx, `
-		SELECT id, status, idempotency_key, total_cents, created_at, updated_at
+		SELECT id, status, COALESCE(idempotency_key, ''), total_cents, created_at, updated_at
 		FROM orders WHERE idempotency_key = $1
 	`, key).Scan(&o.ID, &o.Status, &o.IdempotencyKey, &o.TotalCents, &o.CreatedAt, &o.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -76,7 +76,7 @@ func (r *OrderRepository) CreateWithOutbox(
 	err := tx.QueryRow(ctx, `
 		INSERT INTO orders (status, idempotency_key, total_cents)
 		VALUES ($1, $2, $3)
-		RETURNING id, status, idempotency_key, total_cents, created_at, updated_at
+		RETURNING id, status, COALESCE(idempotency_key, ''), total_cents, created_at, updated_at
 	`, model.OrderPending, nullIfEmpty(key), total).Scan(
 		&o.ID, &o.Status, &o.IdempotencyKey, &o.TotalCents, &o.CreatedAt, &o.UpdatedAt,
 	)

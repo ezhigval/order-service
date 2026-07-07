@@ -1,5 +1,7 @@
 # ADR 001: Transactional Outbox for Order Events
 
+**English** · [Русский](001-outbox-pattern.ru.md)
+
 ## Status
 Accepted
 
